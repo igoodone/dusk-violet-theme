@@ -1,0 +1,121 @@
+{
+  "metadata": {
+    "id": "dusk-violet-dark",
+    "name": "Dusk Violet",
+    "author": "Dusk Violet Theme",
+    "variant": "dark",
+    "description": "低饱和暗紫 + 玫瑰紫 + 橄榄绿的暮色主题（深色）",
+    "version": "1.0.2",
+    "tags": [
+      "dusk",
+      "violet",
+      "rose",
+      "olive",
+      "dark"
+    ]
+  },
+  "colors": {
+    "primary": {
+      "base": "#802e54",
+      "foreground": "#f4f1f7",
+      "hover": "#6e2747",
+      "active": "#5c1f3a"
+    },
+    "surface": {
+      "background": "#17141f",
+      "foreground": "#ded6e3",
+      "muted": "#14111d",
+      "mutedForeground": "#8b8595",
+      "elevated": "#1e1a28",
+      "subtle": "#2a1828",
+      "edge": "#3a3545"
+    },
+    "interactive": {
+      "border": "#3a3545",
+      "hover": "#2a1828",
+      "active": "#802e5433",
+      "selection": "#802e54",
+      "selectionForeground": "#ffffff",
+      "focusRing": "#802e54"
+    },
+    "chat": {
+      "userMessageBackground": "#2a1828"
+    },
+    "markdown": {
+      "link": "#c07a9e",
+      "inlineCode": "#c9a86a",
+      "inlineCodeBackground": "#2a1828",
+      "blockquote": "#a8b08a"
+    },
+    "status": {
+      "error": "#b85a5a",
+      "errorForeground": "#fdf7fa",
+      "errorBackground": "#b85a5a1f",
+      "errorBorder": "#b85a5a55",
+      "warning": "#b89a5a",
+      "warningForeground": "#fdf7fa",
+      "warningBackground": "#b89a5a1f",
+      "warningBorder": "#b89a5a55",
+      "success": "#647145",
+      "successForeground": "#f4f1f7",
+      "successBackground": "#6471451f",
+      "successBorder": "#64714555",
+      "info": "#7a9aab",
+      "infoForeground": "#fdf7fa",
+      "infoBackground": "#7a9aab1f",
+      "infoBorder": "#7a9aab55"
+    },
+    "syntax": {
+      "base": {
+        "comment": "#6b6675",
+        "keyword": "#b47a9a",
+        "string": "#9aab6a",
+        "number": "#c9a86a",
+        "function": "#7a9aab",
+        "variable": "#ded6e3",
+        "type": "#7a9aab",
+        "operator": "#b47a9a"
+      }
+    }
+  },
+  "parts": {
+    "header": {
+      "background": "#1c1826"
+    },
+    "sidebar": {
+      "background": "#14111d"
+    },
+    "chat": {
+      "background": "#17141f"
+    },
+    "userMessage": {
+      "background": "#2a1828",
+      "foreground": "#ded6e3",
+      "border": {
+        "color": "#802e54",
+        "width": 1
+      },
+      "accentEdge": {
+        "color": "#802e54",
+        "width": 1
+      },
+      "corners": "round"
+    },
+    "composer": {
+      "background": "#1e1a28",
+      "border": {
+        "color": "#802e54",
+        "width": 1
+      },
+      "focusBorderColor": "#802e54"
+    },
+    "sessionRow": {
+      "selectedBackground": "#2a1828",
+      "selectedForeground": "#ded6e3",
+      "selectedEdge": {
+        "color": "#802e54",
+        "width": 1
+      }
+    }
+  }
+}

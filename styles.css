@@ -1,0 +1,416 @@
+/* ============================================================
+   Dusk Violet for OpenChamber —— 暮色主题 + 紧凑排版（完整版样式表）
+   安装方式：install.sh 将本文件复制到 @openchamber/web/dist/dusk-violet.css，
+             并在 dist/index.html 的 </head> 前插入 <link rel="stylesheet">
+   采样色：背景 #17141f | 用户气泡边框 #802e54 底 #2a1828 | AI 框边框 #647145
+   ============================================================ */
+
+/* ---------- 1. 用户消息气泡：直角 + 玫红边框（单层） ---------- */
+[data-user-message-bubble]{
+  border-radius:0 !important;
+  border:1px solid #802e54 !important;
+  background:#2a1828 !important;
+  color:#ded6e3 !important;
+  box-shadow:none !important;
+  padding:6px 10px !important;
+}
+/* 原生主题 corners 字段会以 :root [data-theme-part="user-message"] !important 写入圆角，
+   特异性(0,2,0) 高于上面的单属性选择器；这里用更高特异性压回直角并显式覆盖四角 */
+html [data-user-message-bubble][data-theme-part="user-message"],
+html [data-user-message-bubble]{
+  border-top-left-radius:0 !important;
+  border-top-right-radius:0 !important;
+  border-bottom-right-radius:0 !important;
+  border-bottom-left-radius:0 !important;
+}
+/* 用户气泡内文字颜色（浅色主题下也保证深底浅字） */
+[data-user-message-bubble] .text-foreground\/90{
+  color:#ded6e3 !important;
+}
+/* 用户气泡内部行高：1.45 */
+[data-user-message-bubble] .leading-relaxed,
+[data-user-message-bubble] .markdown-content{
+  line-height:1.45 !important;
+}
+
+/* ---------- 2. AI 回复气泡：橄榄绿直角单层 ---------- */
+[data-message-id]:not(:has([data-user-message-bubble])) .markdown-content{
+  border:1px solid #647145 !important;
+  border-radius:0 !important;
+  background:#17141f !important;
+  padding:8px 12px !important;
+  box-sizing:border-box !important;
+}
+/* 错误/信息消息：去掉原生深灰圆角外壳，避免与内部绿框叠成双层 */
+[data-message-id] [class*="status-info-background"][class*="rounded-2xl"]{
+  background:transparent !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  padding:0 !important;
+}
+
+/* ---------- 3. 正文排版（仅 AI 消息） ---------- */
+[data-message-id]:not(:has([data-user-message-bubble])) .markdown-content,
+[data-message-id]:not(:has([data-user-message-bubble])) .markdown-content p,
+[data-message-id]:not(:has([data-user-message-bubble])) .markdown-content li{
+  line-height:1.45 !important;
+}
+[data-message-id]:not(:has([data-user-message-bubble])) .markdown-content p{
+  margin-top:0 !important;
+  margin-bottom:5px !important;
+}
+[data-message-id]:not(:has([data-user-message-bubble])) .markdown-content p:last-child{
+  margin-bottom:0 !important;
+}
+[data-message-id]:not(:has([data-user-message-bubble])) .markdown-content ul,
+[data-message-id]:not(:has([data-user-message-bubble])) .markdown-content ol{
+  margin-top:5px !important;
+  margin-bottom:5px !important;
+}
+[data-message-id]:not(:has([data-user-message-bubble])) .markdown-content ul:last-child,
+[data-message-id]:not(:has([data-user-message-bubble])) .markdown-content ol:last-child{
+  margin-bottom:0 !important;
+}
+/* AI 文字块（每个 assistant-text 段）上下外边距：4px -> 2px */
+.group\/assistant-text{
+  margin-top:2px !important;
+  margin-bottom:2px !important;
+}
+
+/* ---------- 4. 消息间距与聊天列 ---------- */
+/* 聊天列左右留白：19.375px -> 12px */
+.chat-message-column{
+  padding-left:12px !important;
+  padding-right:12px !important;
+}
+/* 消息之间统一 10px 间距（覆盖原生 pt-4/pt-2/pt-0 等） */
+[data-message-id]{
+  padding-top:10px !important;
+}
+/* 消息外层包装的 pb-2(≈5.7px) 置 0，避免与上面 10px 叠加 */
+div[class*="relative w-full pb-2"]{
+  padding-bottom:0 !important;
+}
+
+/* ---------- 5. 用户消息布局：左对齐，气泡与“…”同一行 ---------- */
+[data-message-id] div[class*="flex-col"][class*="items-end"]{
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  flex-wrap:nowrap !important;
+}
+/* 气泡最大宽度：占满整行减去“…”按钮位（26px + 4px 间距），长消息不留大片右侧空白 */
+[data-message-id] div[class*="flex-col"][class*="items-end"] > [class*="max-w-"]{
+  max-width:calc(100% - 30px) !important;
+}
+/* “…”操作行：贴着气泡右侧 4px，垂直居中，不占额外行高 */
+[data-message-id] .group\/user-actions{
+  height:auto !important;
+  min-height:0 !important;
+  margin-top:0 !important;
+  margin-left:4px !important;
+  justify-content:flex-start !important;
+  align-self:center !important;
+  flex-shrink:0 !important;
+}
+.group\/user-actions [class*="gap-1.5"]{
+  gap:2px !important;
+}
+/* “…”按钮固定 26px（与定稿时一致，避免恢复原生 36px 撑高） */
+[data-message-id] .group\/user-actions button{
+  width:26px !important;
+  height:26px !important;
+  min-width:0 !important;
+  min-height:0 !important;
+}
+
+/* ---------- 6. AI 消息底部模型信息行 ---------- */
+/* 容器：mt-2/mb-1/gap 压缩，整体 40px -> 22px */
+[data-message-id] div[class*="mt-2"][class*="mb-1"][class*="flex-col"]{
+  margin-top:2px !important;
+  margin-bottom:0 !important;
+  row-gap:0 !important;
+}
+[data-message-id] div:has(> .message-footer__facts){
+  height:22px !important;
+  min-height:0 !important;
+  align-items:center !important;
+}
+[data-message-id] div:has(> .message-footer__facts) button{
+  width:20px !important;
+  height:20px !important;
+  min-width:0 !important;
+  min-height:0 !important;
+}
+[data-message-id] .message-footer__facts{
+  height:20px !important;
+  line-height:1.15 !important;
+  align-items:center !important;
+}
+[data-message-id] .message-footer__facts > span,
+[data-message-id] .message-footer__facts > span > span{
+  height:20px !important;
+  line-height:20px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+}
+
+/* ---------- 7. 顶部标题栏与首条消息上方空占位 ---------- */
+:root{
+  --oc-header-height:44px !important;
+}
+.oc-mobile-header{
+  height:44px !important;
+  min-height:44px !important;
+}
+.oc-mobile-header > div{
+  height:44px !important;
+}
+/* transcript 顶部空占位 div（flex h-12，原约 34px）-> 0 */
+.oc-transcript-content > div:first-child > div[class*="h-12"][class*="justify-center"]{
+  height:0 !important;
+  min-height:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+}
+
+/* ============================================================
+   8. 浅色模式配套：浅暮色 Dusk Light
+   仅在 html.light 下生效，深色模式零影响
+   色板：浅薰衣草紫画布 + 浅玫瑰用户气泡 + 浅橄榄 AI 气泡
+   注意：运行时主题会在 :root:not(.dark) 上以 !important 回写变量，
+   所以这里用更高特异性 html.light[data-theme="light"]:root 压过它
+   ============================================================ */
+html.light[data-theme="light"]:root{
+  color-scheme:light;
+  /* —— 基础画布 —— */
+  --background:#f4f1f7 !important;
+  --foreground:#2f2a37 !important;
+  --card:#ece7f1 !important;
+  --card-foreground:#2f2a37 !important;
+  --popover:#ece7f1 !important;
+  --popover-foreground:#2f2a37 !important;
+  --primary:#802e54 !important;
+  --primary-foreground:#fdf7fa !important;
+  --primary-base:#802e54 !important;
+  --primary-hover:#6e2747 !important;
+  --primary-active:#5c1f3a !important;
+  --primary-text:#73284b !important;
+  --primary-muted:#802e5433 !important;
+  --secondary:#e9e3f0 !important;
+  --secondary-foreground:#2f2a37 !important;
+  --muted:#e9e3f0 !important;
+  --muted-foreground:#6e6779 !important;
+  --accent:#e6dfee !important;
+  --accent-foreground:#2f2a37 !important;
+  --destructive:#a34a52 !important;
+  --destructive-foreground:#fffaf9 !important;
+  --border:#d8d1e0 !important;
+  --input:#d8d1e0 !important;
+  --ring:#802e5466 !important;
+  /* —— 侧栏 / 浮层 —— */
+  --sidebar:#efeaf4 !important;
+  --sidebar-base:#efeaf4 !important;
+  --sidebar-base-rgb:239 234 244 !important;
+  --sidebar-foreground:#4a4356 !important;
+  --sidebar-primary:#802e54 !important;
+  --sidebar-primary-foreground:#fdf7fa !important;
+  --sidebar-accent:#e6dfee !important;
+  --sidebar-accent-base:#e6dfee !important;
+  --sidebar-accent-base-rgb:230 223 238 !important;
+  --sidebar-accent-foreground:#2f2a37 !important;
+  --sidebar-border:#ddd6e4 !important;
+  --sidebar-border-rgb:221 214 228 !important;
+  --sidebar-ring:#802e5466 !important;
+  --sidebar-overlay-soft:rgb(239 234 244 / 0.3) !important;
+  --sidebar-overlay-strong:rgb(239 234 244 / 0.5) !important;
+  --surface-background:#f4f1f7 !important;
+  --surface-foreground:#2f2a37 !important;
+  --surface-elevated:#ece7f1 !important;
+  --surface-elevated-foreground:#2f2a37 !important;
+  --surface-muted:#e9e3f0 !important;
+  --surface-muted-foreground:#6e6779 !important;
+  --surface-subtle:#e9e3f0 !important;
+  --surface-overlay:#4a435633 !important;
+  /* —— 聊天 / Markdown —— */
+  --chat-divider:#b9c094 !important;
+  --chat-user-message-bg:#f7e3ec !important;
+  --markdown-bold:#2f2a37 !important;
+  --markdown-italic:#2f2a37 !important;
+  --markdown-strikethrough:#7c7587 !important;
+  --markdown-link:#802e54 !important;
+  --markdown-link-hover:#9c466d !important;
+  --markdown-inline-code:#7a5a1e !important;
+  --markdown-inline-code-bg:#eae3cb !important;
+  --markdown-blockquote:#5c6347 !important;
+  --markdown-blockquote-border:#647145 !important;
+  --markdown-hr:#d3ccdc !important;
+  --markdown-list-marker:#802e54 !important;
+  /* —— 状态色 —— */
+  --status-error:#a34a52 !important;
+  --status-error-text:#9a3f47 !important;
+  --status-error-background:#a34a521f !important;
+  --status-error-border:#a34a5255 !important;
+  --status-warning:#94703a !important;
+  --status-warning-text:#866530 !important;
+  --status-warning-background:#94703a1f !important;
+  --status-warning-border:#94703a55 !important;
+  --status-success:#647145 !important;
+  --status-success-text:#56623b !important;
+  --status-success-background:#6471451f !important;
+  --status-success-border:#64714555 !important;
+  --status-info:#4f6584 !important;
+  --status-info-text:#475c79 !important;
+  --status-info-background:#4f65841f !important;
+  --status-info-border:#4f658455 !important;
+  /* —— 代码高亮（浅橄榄米底） —— */
+  --syntax-background:#f3f1e3 !important;
+  --syntax-foreground:#2f331f !important;
+  --syntax-comment:#85826e !important;
+  --syntax-keyword:#802e54 !important;
+  --syntax-string:#5f6e3c !important;
+  --syntax-number:#94662a !important;
+  --syntax-function:#49607a !important;
+  --syntax-variable:#2f331f !important;
+  --syntax-type:#49607a !important;
+  --syntax-operator:#802e54 !important;
+  --syntax-line-number:#a09a8a !important;
+  --syntax-punctuation:#6b6859 !important;
+  /* —— 交互态 / 工具行（原生暖橙米色 → 玫红紫调） —— */
+  --interactive-border:#d8d1e0 !important;
+  --interactive-border-hover:#c3b9cf !important;
+  --interactive-border-focus:#802e54 !important;
+  --interactive-focus:#802e54 !important;
+  --interactive-focus-ring:#802e5455 !important;
+  --interactive-selection:#802e541f !important;
+  --interactive-selection-foreground:#2f2a37 !important;
+  --interactive-hover:#802e540d !important;
+  --interactive-active:#802e5419 !important;
+  --interactive-cursor:#802e54 !important;
+  --loading-spinner:#802e54 !important;
+  --loading-spinner-track:#e6dfee !important;
+  --tools-icon:#7a7387 !important;
+  --tools-description:#7a7387 !important;
+  --tools-title:#2f2a37 !important;
+  --tools-border:#d4cee0 !important;
+  --tools-edit-line-number:#9a94a6 !important;
+  --tools-edit-removed-bg:#a34a5226 !important;
+  --tools-edit-added-bg:#64714526 !important;
+  --tools-edit-modified-bg:#7a9aab26 !important;
+  --info-text:#475c79 !important;
+  --success-text:#56623b !important;
+  --warning-text:#866530 !important;
+  --error-text:#9a3f47 !important;
+}
+
+/* body 的背景由 JS 以 inline style 写入原生浅色值，这里显式压回浅暮色 */
+html.light body{
+  background-color:#f4f1f7 !important;
+}
+/* 顶部标题栏：淡紫白半透明 */
+html.light .oc-mobile-header{
+  background-color:rgba(244,241,247,.92) !important;
+}
+
+/* ---------- 8.1 浅色 · 用户气泡：浅玫瑰底 + 深玫红字 ---------- */
+html.light [data-user-message-bubble]{
+  background:#f7e3ec !important;
+  border-color:#802e54 !important;
+  color:#3b1b2a !important;
+}
+html.light [data-user-message-bubble] .text-foreground\/90{
+  color:#3b1b2a !important;
+}
+
+/* ---------- 8.2 浅色 · AI 气泡：浅橄榄底 + 深橄榄墨字 ---------- */
+html.light [data-message-id]:not(:has([data-user-message-bubble])) .markdown-content{
+  background:#f2f3e5 !important;
+  border-color:#647145 !important;
+  color:#2f331f !important;
+}
+html.light [data-message-id]:not(:has([data-user-message-bubble])) .markdown-content :is(p,li,strong,em,blockquote,td,th,dt,dd,h1,h2,h3,h4,h5,h6){
+  color:#2f331f !important;
+}
+html.light [data-message-id]:not(:has([data-user-message-bubble])) .markdown-content a{
+  color:#802e54 !important;
+}
+/* 行内代码：暖琥珀字 + 浅米底（不误伤 pre 内语法高亮） */
+html.light [data-message-id]:not(:has([data-user-message-bubble])) .markdown-content :is(p,li,td,th,h1,h2,h3,h4,blockquote) code{
+  color:#7a5a1e !important;
+  background:#eae3cb !important;
+}
+/* 代码块 / 表格容器（原生 bg-sidebar）→ 浅橄榄米白 */
+html.light [data-message-id]:not(:has([data-user-message-bubble])) .markdown-content .bg-sidebar{
+  background-color:#f6f4e7 !important;
+  border-color:#d4d2b8 !important;
+}
+/* 表格线与表头 */
+html.light [data-message-id]:not(:has([data-user-message-bubble])) .markdown-content :is(table,th,td){
+  border-color:#cfcbb0 !important;
+}
+html.light [data-message-id]:not(:has([data-user-message-bubble])) .markdown-content th{
+  background-color:#e9ead3 !important;
+}
+/* 表格滚动容器（原生 bg-card 淡紫）→ 与代码块一致的浅橄榄米白 */
+html.light [data-message-id]:not(:has([data-user-message-bubble])) .markdown-content .overlay-scrollbar-wrapper:has(table){
+  background-color:#f6f4e7 !important;
+  border-color:#d4d2b8 !important;
+}
+/* 列表圆点：玫红点缀 */
+html.light [data-message-id]:not(:has([data-user-message-bubble])) .markdown-content li::marker{
+  color:#802e54 !important;
+}
+
+/* ---------- 9. 移动端输入框：空闲与聚焦空态统一 121px ---------- */
+/* 未聚焦折叠条（data-mobile-composer-pill）由 69px 拉齐到 121px，
+   首行 52px 与聚焦后的编辑器区等高，占位文字位置基本对齐；
+   聚焦空态原生已是 121px，点击不再跳高；底部工具栏保持贴底 */
+[data-composer-box][data-mobile-composer-pill="true"]{
+  min-height:121px !important;
+  justify-content:space-between !important;
+}
+/* v3.14.3/2.11.0 修正：第一个子元素是空的 [data-composer-persistent-rows]，
+   之前给它 52px 会形成不可点击的空白死区（点上半区无法唤起键盘）。
+   这里隐藏空占位，让真正的输入触发行（第二行）占据顶部 52px，
+   整行可点，位置与聚焦后的编辑器对齐 */
+[data-composer-box][data-mobile-composer-pill="true"] > div:first-child{
+  display:none !important;
+}
+[data-composer-box][data-mobile-composer-pill="true"] > div:nth-child(2){
+  height:auto !important;
+  flex:1 1 auto !important;
+}
+[data-composer-box][data-mobile-composer-pill="true"] > div:nth-child(2) button[data-composer-morph-prompt]{
+  height:auto !important;
+  align-self:stretch !important;
+  align-items:flex-start !important;
+  padding-top:12px !important;
+}
+
+/* ---------- 10. 移动端输入框按钮放大（触控热区 44×44） ---------- */
+/* 源码类名 h-8 w-8（32px），实际渲染 24~36px，手机上难点；
+   统一放大到 44px 触控热区，图标 18px → 22px，发送箭头 16px → 20px */
+[data-composer-box] button.h-8.w-8{
+  width:44px !important;
+  height:44px !important;
+  min-width:44px !important;
+  min-height:44px !important;
+}
+[data-composer-box] button.h-8.w-8 > svg.remixicon{
+  width:22px !important;
+  height:22px !important;
+}
+[data-composer-box] button.h-8.w-8.justify-end{
+  justify-content:center !important;
+}
+/* 发送按钮：内层圆形印章 .oc-action-disc 原 28px（实测被压到 19.8px）→ 34px，箭头 20px */
+[data-composer-box] button.h-8.w-8 > span.oc-action-disc{
+  width:34px !important;
+  height:34px !important;
+  min-width:34px !important;
+  min-height:34px !important;
+}
+[data-composer-box] button.h-8.w-8 > span.oc-action-disc > svg.remixicon{
+  width:20px !important;
+  height:20px !important;
+}
